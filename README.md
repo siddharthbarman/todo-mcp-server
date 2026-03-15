@@ -89,6 +89,8 @@ python todo_mcp_client.py
 ```
 
 # Connecting to Claude Desktop
+
+## Setting up
 - Start Claude Desktop
 - Select File -> Settings
 - Select "Developer" item present on the left side
@@ -100,6 +102,16 @@ python todo_mcp_client.py
 - Restart Claude Desktop.
 - The "Todo MCP" local MCP server should be listed in the "Developer" section
 ![Settings UI](todo-mcp-registered.png)
+
+
+## Using the integration
+Once the MCP is listed in Claude Desktop, the host can now inject the tool definitions into the hosted model which is Claude Sonnect 4.6.
+
+The model decides if a tool can fulfill a request based on the on-going conversation.
+For example, if you now write "List all my to do items", the model should understand that there is an MCP server which it can use to fulfill the request.
+
+![Claude interaction with local MCP](claude-interaction.png)
+
 
 
 
