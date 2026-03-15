@@ -95,7 +95,27 @@ python todo_mcp_client.py
 - Select File -> Settings
 - Select "Developer" item present on the left side
 - Click the "Edit Config" button
-- In the Explorer window edit the "claude_desktop_config.json" file in notepad
+- In the Explorer window edit the "claude_desktop_config.json" file in notepad. Add the MCP server to the mcpServers section.
+
+```
+{
+  "mcpServers": {
+    "Todo MCP": {
+      "command": "D:\\Work\\Github\\todo-mcp-server\\venv\\Scripts\\python.exe",
+      "args": [
+        "D:\\Work\\Github\\todo-mcp-server\\source\\todo_mcp_server.py"
+      ],
+      "env": {}
+    }
+  },
+  "preferences": {
+    "coworkScheduledTasksEnabled": false,
+    "ccdScheduledTasksEnabled": false,
+    "coworkWebSearchEnabled": true,
+    "sidebarMode": "chat"
+  }
+}
+```
 
 ![Settings UI](claude-desktop-settings.png)
 
@@ -121,7 +141,30 @@ List all my to do items
 ```
 ![Claude interaction with local MCP](claude-interaction.png)
 
+# Testing with MCP Inspector
+MCP Inspector is a nodejs tool that helps to interact with an MCP server via a web application. You need to have nodejs 
+installed on you machine.
 
+To install the MCP Inspector, run the command:
+```
+npx @modelcontextprotocol/inspector "D:/Work/Github/todo-mcp-server/venv/Scripts/python.exe" "D:/Work/Github/todo-mcp-server/source/todo_mcp_server.py"
+```
 
+The command will automatically open the default web browser to the correct URL, the URL will be something like
+```
+http://localhost:6274/?MCP_PROXY_AUTH_TOKEN=5c9de071eaf9601d5941798623ee160abd3ba7c1b04b8718712de34a53b29202
+```
 
+![MCP inspector](mcp-inspector.png)
 
+Click the "Connect" button to connect to the MCP server. In case the web application doesn't work on the standard web browser, it may work in VS Code's Simple Browser, to start it type:
+```
+CTRL + SHIT + P
+Simple Browser: Show
+```
+
+![MCP Inspector tools](mcp-inspector-tools.png)
+
+Using MCP Inspector you can invoke the various toos, resources & prompts that are exposed by the MCP server.
+
+(c) Copyright 2026, Siddharth Barman
