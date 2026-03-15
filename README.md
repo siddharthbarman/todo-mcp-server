@@ -88,6 +88,19 @@ cd source
 python todo_mcp_client.py
 ```
 
+# Connecting to Claude Desktop
+- Start Claude Desktop
+- Select File -> Settings
+- Select "Developer" item present on the left side
+- Click the "Edit Config" button
+- In the Explorer window edit the "claude_desktop_config.json" file in notepad
+
+![Settings UI](claude-desktop-settings.png)
+
+- Restart Claude Desktop.
+- The "Todo MCP" local MCP server should be listed in the "Developer" section
+![Settings UI](todo-mcp-registered.png)
+
 
 
 
