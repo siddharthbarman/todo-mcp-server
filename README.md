@@ -1,4 +1,4 @@
-# TODO MCP Server
+# ToDo MCP Server
 The todo-mcp-server project is a sample implementation of an MCP (Model Context Protocol) server built in Python. The main 
 
 # Project setup
