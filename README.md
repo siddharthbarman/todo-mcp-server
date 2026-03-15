@@ -1,5 +1,5 @@
-# todo-mcp-server
-A sample MCP server than provides access to a to do list.
+# TODO MCP Server
+The todo-mcp-server project is a sample implementation of an MCP (Model Context Protocol) server built in Python. The main 
 
 # Project setup
 
@@ -108,8 +108,17 @@ python todo_mcp_client.py
 Once the MCP is listed in Claude Desktop, the host can now inject the tool definitions into the hosted model which is Claude Sonnect 4.6.
 
 The model decides if a tool can fulfill a request based on the on-going conversation.
-For example, if you now write "List all my to do items", the model should understand that there is an MCP server which it can use to fulfill the request.
 
+### Creating a todo list item
+```
+Create a todo list item "Complete creating MCP server" by "15 March 2026".
+```
+![Create todo item](claude-create-todo-item.png)
+
+### List all my todo items
+```
+List all my to do items
+```
 ![Claude interaction with local MCP](claude-interaction.png)
 
 
